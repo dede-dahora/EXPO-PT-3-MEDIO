@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redução de água doce no mundo e seus impactos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados para animações e tema aquático */
+        body {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header-gradient {
+            background: linear-gradient(90deg, #1976D2, #42A5F5);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .wave {
+            position: relative;
+            overflow: hidden;
+        }
+        .wave::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDBweCIgdmlld0JveD0iMCAwIDEyMDAgNDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGZpbGw9IiMwMDgwRkYiIGZpbGwtb3BhY2l0eT0iMC4xIiBkPSJNMCAwQzMwMCAxODAgMTEwMCA0MDAgNDAwIDQwMEwxMjAwIDQwMFYwTOFowIj48L3BhdGg+PC9zdmU+') repeat-x;
+            background-size: 100% 100%;
+            animation: waveFlow 5s ease-in-out infinite;
+        }
+        @keyframes waveFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 400px 0; }
+        }
+        .ice-melt {
+            position: relative;
+            border-radius: 8px;
+            transition: all 2s ease-in-out;
+        }
+        .ice-melt.melted {
+            background-color: transparent;
+            opacity: 0.5;
+        }
+        .ice-top {
+            width: 100%;
+            height: 20px;
+            background: #FFFFFF;
+            border-radius: 8px 8px 0 0;
+            transition: transform 2s ease-out;
+        }
+        .ice-melt.melted .ice-top {
+            transform: scaleX(0);
+        }
+        canvas {
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .quiz-option.correct {
+            background-color: #10B981;
+            color: white;
+        }
+        .quiz-option.incorrect {
+            background-color: #EF4444;
+            color: white;
+        }
+        .gallery-img {
+            transition: transform 0.3s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        footer {
+            background: linear-gradient(90deg, #0D47A1, #1976D2);
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-800">
+    <!-- Cabeçalho -->
+    <header class="header-gradient text-white py-6 shadow-2xl wave">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <div class="flex-1">
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-wide">2025, Ano Internacional da Preservação das Geleiras.</h1>
+                <p class="text-xl mt-2 font-light">Redução da Água Doce no Mundo e seus Impactos</p>
+            </div>
+            <nav class="hidden md:block">
+                <a href="#main" class="btn-hover bg-white text-blue-700 px-6 py-3 rounded-full font-semibold shadow-lg">Página Principal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="flex-grow container mx-auto px-6 py-10 space-y-12">
+        <!-- Seção da Turma e Projeto -->
+        <section class="bg-white card-shadow rounded-2xl p-8 md:p-10">
+            <h2 class="text-3xl font-bold text-blue-700 mb-6 border-b-4 border-blue-300 pb-2">Apresentação da Turma e Projeto</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-semibold text-gray-700">Turma: 3º ano do Ensino Médio</h3>
+                    <h4 class="text-xl font-semibold text-blue-600">Título do Projeto: Redução de água doce no mundo e seus impactos</h4>
+                    <p class="text-gray-600 leading-relaxed">Este projeto aborda os efeitos devastadores da redução da água doce global, incluindo secas prolongadas, escassez agrícola e migrações forçadas devido às alterações climáticas. Utilizamos dados científicos e simulações virtuais para destacar a urgência da preservação das geleiras, que abastecem mais de 70% das reservas de água doce do planeta.</p>
+                    <blockquote class="italic text-gray-500 border-l-4 border-blue-500 pl-6 bg-blue-50 py-4 rounded-r-lg">
+                        "Como representante da turma, creio firmemente que ações imediatas são essenciais para preservar nossas geleiras e assegurar o acesso à água para gerações futuras." - Ana Pereira, Líder da Turma.
+                    </blockquote>
+                    <p class="text-sm text-gray-400">Outros membros da equipe fornecerão depoimentos adicionais em vídeos interativos.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/87e1496b-80b6-4151-883d-3cdeb072042a.png" alt="Grupo de estudantes jovens em um cenário de laboratório com modelos de geleiras derretendo, vestidos com coletes de pesquisa, em uma composição com fundos azuis e verdes representando água e montanhas geladas" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                    </div>
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b6e8a4d-4729-478e-9a2f-677087314688.png" alt="Vista próxima de uma geleira azul-clara com água escorrendo em riachos, moldura com elementos de preservação como cadeados simbólicos, com cores suaves de branco e azul para destacar a frieza glacial e o risco de derretimento" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seções Criativas -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-blue-700 text-center mb-8">Explorações Criativas sobre o Tema</h2>
+
+            <!-- Infográfico -->
+            <div class="bg-white card-shadow rounded-2xl p-8 md:p-10">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Infográfico: Estatísticas da Redução da Água Doce</h3>
+                <canvas id="waterChart" width="400" height="200" class="mx-auto block"></canvas>
+                <p class="text-center text-sm text-gray-500 mt-6">Dados aproximados baseados em fontes como IPCC: Destacar a perda significativa de gelo desde 1970.</p>
+            </div>
+
+            <!-- Animação do Derretimento -->
+            <div class="bg-white card-shadow rounded-2xl p-8 md:p-10 text-center">
+                <h3 class="text-2xl font-semibold mb-6">Animação Interativa: Derretimento de Uma Geleira</h3>
+                <div class="ice-melt w-64 h-24 mx-auto bg-gradient-to-br from-blue-200 to-blue-400 relative rounded-xl overflow-hidden" id="iceBlock">
+                    <div class="ice-top w-full h-6 bg-white rounded-t-xl"></div>
+                    <p class="absolute inset-0 flex items-center justify-center text-white font-bold">Gelo Polar</p>
+                </div>
+                <button id="meltBtn" class="btn-hover bg-red-500 text-white px-8 py-4 rounded-full font-semibold mt-6 shadow-lg">Iniciar Derretimento</button>
+            </div>
+
+            <!-- Comparação Antes/Depois -->
+            <div class="bg-white card-shadow rounded-2xl p-8 md:p-10">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Comparação Visual: Geleira Antes e Depois</h3>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1">
+                        <h4 class="text-center text-lg font-medium mb-4">Antes (Décadas Passadas)</h4>
+                        <div class="card-image">
+                            <img src="https://images.pexels.com/photos/12972109/pexels-photo-12972109.jpeg" alt="Vista prospetiva ampla de uma geleira imponente e extensa, coberta de neve branca pura, com picos montanhosos verdes ao fundo, composição horizontal em cores frias de azul e branco, evocando paz e integridade glacial pre-derretimento" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-center text-lg font-medium mb-4">Depois (Atualidade)</h4>
+                        <div class="card-image">
+                            <img src="fotos/urso-polar.jpg"Vista debilitada de uma geleira encolhida e rachada, com água azul turquesa correndo em fissuras, fundo de montanhas áridas e marrons, composição com tons quentes de vermelho e laranja indicando urgência e perda, com gotas de água simbólicas caindo para representar o derretimento rápido" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                        </div>
+                    </div>
+                </div>
+                <button id="toggleCompare" class="btn-hover bg-yellow-500 text-white px-8 py-4 rounded-full font-semibold mt-8 shadow-lg mx-auto block">Alternar Visões</button>
+            </div>
+
+            <!-- Galeria em Miniatura -->
+            <div class="bg-white card-shadow rounded-2xl p-8 md:p-10">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Galeria em Miniatura: Momentos de Preservação</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ca762aa1-ae0f-4108-9a13-085ae2d0a1ad.png" alt="Pesquisador solitário em um abrigo de pesquisa glacial, observando uma geleira através de instrumentos científicos, com aurora boreal azul no céu noturno, composição vertical em tons frios de azul, verde e branco" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                    </div>
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b1c39938-2939-499f-bd0c-b5845ca2daa9.png" alt="Grupo de ativistas plantando árvores em uma zona de reflorestamento perto de um rio cristalino, com banners de preservação da água, composição horizontal vibrante em verdes e azuis, simbolizando esperança e ação comunitária" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                    </div>
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/680f41e9-f426-4429-9929-8279cafab593.png" alt="Ilustração artística de uma queda d'água forte fluindo de uma geleira ao oceano, com raios de sol refletindo na água espumosa, composição diagonal em cores frescas de azul claro e branco, destacando a conexão entre gelo e vida marinha" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                    </div>
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f9465b5-0544-42b6-bf5a-e8f2c882f495.png" alt="Mundo estilizado com geleiras em destaque em continentes selecionados, usando ícones de preservação como escudos de gelo, composição global arredondada em tons de azul e verde, representando uma visão internacional unificada" class="w-full h-auto rounded-lg shadow-md gallery-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Interativo -->
+            <div class="bg-white card-shadow rounded-2xl p-8 md:p-10">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Quiz Educativo: Conhecimento sobre Geleiras e Água Doce</h3>
+                <div id="quizContainer" class="text-center">
+                    <div id="questionContainer">
+                        <p id="question" class="text-xl font-semibold mb-6 leading-relaxed"></p>
+                        <div class="space-y-4 max-w-md mx-auto">
+                            <button id="optionA" class="quiz-option btn-hover block w-full bg-gray-100 hover:bg-gray-200 py-3 px-4 rounded-lg font-medium" data-answer="A"></button>
+                            <button id="optionB" class="quiz-option btn-hover block w-full bg-gray-100 hover:bg-gray-200 py-3 px-4 rounded-lg font-medium" data-answer="B"></button>
+                            <button id="optionC" class="quiz-option btn-hover block w-full bg-gray-100 hover:bg-gray-200 py-3 px-4 rounded-lg font-medium" data-answer="C"></button>
+                            <button id="optionD" class="quiz-option btn-hover block w-full bg-gray-100 hover:bg-gray-200 py-3 px-4 rounded-lg font-medium" data-answer="D"></button>
+                        </div>
+                        <div id="feedback" class="mt-6 hidden">
+                            <p id="feedbackText" class="text-lg font-medium"></p>
+                        </div>
+                    </div>
+                    <button id="nextBtn" class="btn-hover bg-blue-600 text-white px-8 py-3 rounded-full font-semibold mt-8 shadow-lg hidden mx-auto">Próxima Pergunta</button>
+                    <div id="scoreContainer" class="mt-8 hidden">
+                        <p class="text-2xl font-bold">Pontuação Final: <span id="score" class="text-blue-600"></span>/5</p>
+                        <p class="text-lg text-gray-600 mt-2">Parabéns por completar o quiz! Saiba mais sobre preservação ambiental para ajudar o nosso planeta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer text-white py-8">
+        <div class="container mx-auto text-center px-6">
+            <p class="text-xl font-semibold">Créditos: Desenvolvido por  e Equipe de Desenvolvimento Sustentável</p>
+            <p class="text-sm mt-2 opacity-75">© 2025 - Todos os direitos reservados. Apoiado pelo Ano Internacional da Preservação das Geleiras.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica do Quiz
+        const questions = [
+            {
+                question: "Qual porcentagem aproximada da água doce do mundo está armazenada em geleiras?",
+                options: ["30%", "50%", "70%", "90%"],
+                correct: "C",
+                explanation: "Aproximadamente 70% da água doce terrestre está congelada em geleiras e calotas polares."
+            },
+            {
+                question: "O que acelera primariamente o derretimento das geleiras?",
+                options: ["Poluição atmosférica direta", "Mudanças climáticas globais", "Desmatamento local", "Sobrepesca oceânica"],
+                correct: "B",
+                explanation: "As mudanças climáticas, causadas principalmente pela emissão de gases de efeito estufa, levam ao aquecimento global e ao derretimento acelerado."
+            },
+            {
+                question: "Qual é um dos principais impactos da redução da água doce?",
+                options: ["Aumento das inundações em rios", "Secas prolongadas e escassez hídrica", "Menos chuvas ácidas", "Crescimento excessivo de florestas"],
+                correct: "B",
+                explanation: "A redução da água doce contribui para secas, afetando a agricultura, o abastecimento urbano e ecossistemas aquáticos."
+            },
+            {
+                question: "Qual é o objetivo do Ano Internacional da Preservação das Geleiras?",
+                options: ["Ignorar os desafios ambientais", "Aumentar a conscientização e promover ações preservadoras", "Intensificar o mineração de gelo", "Reduzir a biodiversidade glacial"],
+                correct: "B",
+                explanation: "Este ano visa educar e mobilizar esforços globais para proteger geleiras contra os efeitos das mudanças climáticas."
+            },
+            {
+                question: "Como podemos ajudar a preservar geleiras?",
+                options: ["Aumentar o consumo de plásticos de uso único", "Reduzir emissões de carbono através de energias renováveis", "Desflorestar áreas protegidas", "Ignorar reciclagem"],
+                correct: "B",
+                explanation: "A redução de emissões de carbono, adotando práticas sustentáveis, é crucial para mitigar o aquecimento e preservar geleiras."
+            }
+        ];
+        let currentQuestion = 0;
+        let score = 0;
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.querySelectorAll('.quiz-option');
+        const nextBtn = document.getElementById('nextBtn');
+        const feedbackEl = document.getElementById('feedback');
+        const feedbackText = document.getElementById('feedbackText');
+        const scoreContainer = document.getElementById('scoreContainer');
+        const scoreEl = document.getElementById('score');
+
+        function loadQuestion() {
+            if (currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                questionEl.textContent = q.question;
+                optionsEl.forEach((el, i) => {
+                    el.textContent = q.options[i];
+                    el.classList.remove('correct', 'incorrect');
+                    el.disabled = false;
+                    el.onclick = () => {
+                        optionsEl.forEach(btn => btn.disabled = true);
+                        if (el.dataset.answer === q.correct) {
+                            el.classList.add('correct');
+                            score++;
+                            feedbackText.textContent = "Correto! " + q.explanation;
+                        } else {
+                            el.classList.add('incorrect');
+                            feedbackText.textContent = "Incorreto. " + q.explanation;
+                        }
+                        feedbackEl.classList.remove('hidden');
+                        nextBtn.classList.remove('hidden');
+                    };
+                });
+            } else {
+                document.getElementById('questionContainer').classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                feedbackEl.classList.add('hidden');
+                scoreEl.textContent = score;
+                scoreContainer.classList.remove('hidden');
+            }
+        }
+        nextBtn.onclick = () => {
+            feedbackEl.classList.add('hidden');
+            currentQuestion++;
+            loadQuestion();
+        };
+        loadQuestion();
+
+        // Lógica da Animação do Gelo
+        const iceBlock = document.getElementById('iceBlock');
+        document.getElementById('meltBtn').onclick = () => {
+            iceBlock.classList.add('melted');
+        };
+
+        // Lógica de Alternar Comparação
+        const toggleCompare = document.getElementById('toggleCompare');
+        toggleCompare.onclick = () => {
+            const images = toggleCompare.previousElementSibling.querySelectorAll('img');
+            images.forEach(img => img.style.transform = img.style.transform ? 'scaleX(-1)' : 'scaleX(1)');
+        };
+
+        // Infográfico com Canvas
+        const ctx = document.getElementById('waterChart').getContext('2d');
+        ctx.fillStyle = '#F3F4F6';
+        ctx.fillRect(0, 0, 400, 200);
+        ctx.fillStyle = '#1E40AF';
+        ctx.fillRect(50, 150, 80, -60);
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(150, 150, 80, -40);
+        ctx.fillStyle = '#EF4444';
+        ctx.fillRect(250, 150, 80, -30);
+        ctx.fillStyle = '#1F2937';
+        ctx.font = '14px Arial';
+        ctx.fillText('Geleiras (70%)', 30, 170);
+        ctx.fillText('Rios (20%)', 135, 170);
+        ctx.fillText('Redução (10%)', 235, 170);
+    </script>
+</body>
+</html>
+</content>
+</create_file>
